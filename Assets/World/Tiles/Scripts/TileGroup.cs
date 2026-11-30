@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -74,11 +75,17 @@ public class TileGroup : MonoBehaviour
                 {
                     foreach (GameplayTile tile in _tiles)
                     {
-                        Gizmos.DrawWireCube(tile.CalculatePosition(pAboutPivot, r), Vector3.one);
+                        if (tile != null)
+                        {
+                            Gizmos.DrawWireCube(tile.CalculatePosition(pAboutPivot, r), Vector3.one);
+                        } else
+                        {
+                            Debug.LogWarning(this + " DrawWireCube: tile not initialized");
+                        }
                     }
                 } else
                 {
-                    Debug.LogWarning("Initialize TileGroup " + gameObject.name + " to show pose positions");
+                    Debug.LogWarning("Initialize " + this + " to show pose positions");
                 }
             }
         }
@@ -90,7 +97,7 @@ public class TileGroup : MonoBehaviour
     {
         if (grid == null)
         {
-            Debug.LogWarning($"TileGroup {gameObject.name}: Grid field not serialized. Attempting to GetComponent");
+            Debug.LogWarning(this + ": Grid field not serialized. Attempting to GetComponent");
             if (!gameObject.TryGetComponent<Grid>(out grid))
             {
                 Debug.LogError("Error: Grid not attached to TileGroup");
@@ -196,6 +203,11 @@ public class TileGroup : MonoBehaviour
         {
             ArrayManager.SetTileNeighbors(_tiles, neighborTiles);
         }
+    }
+
+    public static implicit operator string(TileGroup tileGroup)
+    {
+        return $"TileGroup {tileGroup.gameObject.name}";
     }
 }
 
