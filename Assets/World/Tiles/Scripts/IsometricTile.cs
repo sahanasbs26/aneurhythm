@@ -24,16 +24,12 @@ public class GameplayTile : MonoBehaviour
     [SerializeField] Quaternion localRotation;
 
     public Vector3 position => _tileGroup.position + _tileGroup.rotation * localPosition;
+    public Vector3 CalculatePosition(Vector3 position, Quaternion rotation) { return position + rotation * localPosition; }
     public Quaternion rotation => _tileGroup.rotation * localRotation;
 
     void Start()
     {
         //Initialize();
-    }
-
-    void OnDrawGizmos()
-    {
-        Gizmos.DrawWireCube(position, new Vector3(1, 1, 1));
     }
 
     /// <summary>

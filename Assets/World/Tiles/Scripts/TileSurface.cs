@@ -49,7 +49,11 @@ public class TileSurface : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        DrawConnectedPorts();   
+        //Initialization warning is already in TileGroup
+        if (_parentTile != null && _parentTile.tileGroup != null)
+        {
+            DrawConnectedPorts();
+        }
     }
 
     /// <summary>

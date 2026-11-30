@@ -17,7 +17,7 @@ public class ArrayManager : MonoBehaviour
     public static Vector3Int RoundAndWarn(Vector3 pos)
     {
         Vector3Int roundedPos = Vector3Int.RoundToInt(pos - new Vector3(0.5f, 0.5f, 0.5f));
-        if ((roundedPos - pos - Vector3.one * 0.5f).sqrMagnitude >= EPSILON_ROUNDED_SQR_MAGNITUDE)
+        if ((roundedPos - pos + Vector3.one * 0.5f).sqrMagnitude >= EPSILON_ROUNDED_SQR_MAGNITUDE)
         {
             Debug.LogWarning($"Warning for pos {roundedPos - Vector3.one * 0.5f}: exact tile position deviates from a grid position by more than {EPSILON_ROUNDED_SQR_MAGNITUDE}");
         }

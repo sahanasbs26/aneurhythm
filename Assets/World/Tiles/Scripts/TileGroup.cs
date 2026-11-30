@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -26,13 +25,16 @@ public class TileGroup : MonoBehaviour
     public Quaternion initialRotation => _initialRotation;
     protected Vector3 _initialPosition;
     public Vector3 initialPosition => _initialPosition;
+
+    [Tooltip("Pivot for pose rotations, relative to the 0,0 point of the Grid")]
+    [SerializeField] protected Vector3 _localPivot;
+    public Vector3 pivot => _initialPosition + _localPivot;
     [SerializeField] protected Pose[] _poses;
-    [SerializeField] bool pivotOnTileCenter;
 
     protected int _poseIndex = 0;
     public int poseIndex => _poseIndex;
     public Pose pose => _poses[_poseIndex];
-    public Vector3 position => pose.position;
+    public Vector3 position => pivot + rotation * (pose.position - pivot);
     public Quaternion rotation => pose.rotation;
 
     [SerializeField] public Grid grid;
@@ -40,11 +42,49 @@ public class TileGroup : MonoBehaviour
     [SerializeField, HideInInspector]
     Tilemap[] tilemapLevels;
 
-    List<GameplayTile> _tiles;
+    [SerializeField] List<GameplayTile> _tiles;
     public List<GameplayTile> tiles => _tiles;
 
     [SerializeField] List<TileGroup> connectedTileGroups; 
     protected List<GameplayTile> neighborTiles;
+
+    static Color[] rainbow = new Color[]{Color.white, Color.red, Color.orange, Color.yellow, Color.green, Color.blue, Color.purple, Color.black};
+
+    void OnDrawGizmosSelected()
+    {
+        Color prevColor = Gizmos.color;
+        Gizmos.color = Color.darkBlue;
+        Gizmos.DrawRay(pivot + Vector3.down, Vector3.up * 5f);
+
+        if (_poses != null)
+        {   
+            
+            for (int i = 0; i < _poses.Length; i++)
+            {
+                Gizmos.color = rainbow[i];
+                Pose pose = _poses[i];
+                Vector3 p = pose.position;
+                Quaternion r = pose.rotation;
+
+                Vector3 pAboutPivot = pivot + r * (p - pivot);
+                Gizmos.DrawRay(pAboutPivot, r * Vector3.right);
+                Gizmos.DrawSphere(pAboutPivot, 0.1f);
+
+                if (_tiles != null)
+                {
+                    foreach (GameplayTile tile in _tiles)
+                    {
+                        Gizmos.DrawWireCube(tile.CalculatePosition(pAboutPivot, r), Vector3.one);
+                    }
+                } else
+                {
+                    Debug.LogWarning("Initialize TileGroup " + gameObject.name + " to show pose positions");
+                }
+            }
+        }
+
+        Gizmos.color = prevColor;  
+    }
 
     void Awake()
     {
@@ -68,7 +108,7 @@ public class TileGroup : MonoBehaviour
         }
         if (_poses == null || _poses.Length < 1)
         {
-            _poses = new Pose[]{new Pose(transform.position, transform.rotation, Vector3.zero)};
+            _poses = new Pose[]{new Pose(transform.position, transform.rotation)};
         } else if (_poses[0].position != transform.position || _poses[0].rotation != transform.rotation)
         {
             Debug.LogWarning("TileGroup: Changed first pose to transform position");
@@ -164,16 +204,14 @@ public struct Pose
 {
     [SerializeField] Vector3 _position;
     [SerializeField] Vector3 _eulerAngles;
-    [SerializeField] Vector3 _localPivot;
     
     [Tooltip("Zero indexed beat of pose")]
     [SerializeField] int _beat;
 
-    public Pose(Vector3 pos, Quaternion rotation, Vector3 pivot, int beat = 0)
+    public Pose(Vector3 pos, Quaternion rotation, int beat = 0)
     {
         _position = pos;
         _eulerAngles = rotation.eulerAngles;
-        _localPivot = pivot;
         _beat = beat;
     }
 
@@ -183,9 +221,7 @@ public struct Pose
         _eulerAngles = rotation.eulerAngles;
     }
 
-    public Vector3 position => pivot + rotation * (_position - pivot);
-
-    public Vector3 pivot => _position + _localPivot;
+    public Vector3 position => _position;
     public Quaternion rotation => Quaternion.Euler(_eulerAngles);
     public int beat => _beat;
 }

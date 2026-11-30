@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class MovingTile : TileGroup
 {
@@ -49,14 +48,13 @@ public class MovingTile : TileGroup
         currentDestination = pose.position;
         currentDestinationRotation = pose.rotation;
 
-        Vector3 p0 = transform.position;
-        Quaternion r0 = transform.rotation;
-        Vector3 p1 = pose.position;
+        transform.GetPositionAndRotation(out Vector3 p0, out Quaternion r0);
         Quaternion r1 = pose.rotation;
         Quaternion fullDR = r1 * Quaternion.Inverse(r0);
+        Vector3 p1 = pivot + r1 * (pose.position - pivot);
 
         //Extra change in position not associated with rotation about the pivot 
-        Vector3 residual = p1 - (pose.pivot + fullDR * (p0 - pose.pivot));
+        Vector3 residual = p1 - (pivot + fullDR * (p0 - pivot));
 
         float elapsedTime = 0;
         bool hasStitched = false;
@@ -75,7 +73,7 @@ public class MovingTile : TileGroup
             Quaternion r = Quaternion.Lerp(r0, r1, t);
             Quaternion dr = r * Quaternion.Inverse(r0);
             transform.rotation = r;
-            transform.position = pose.pivot + dr * (p0 - pose.pivot) + residual * t;
+            transform.position = pivot + dr * (p0 - pivot) + residual * t;
 
             elapsedTime += Time.deltaTime;
             yield return null;
