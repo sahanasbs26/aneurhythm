@@ -77,11 +77,11 @@ public class GameplayTile : MonoBehaviour
     {
         _tileGroup = tileGroup;
         //! Uses initial visual position as initial simulated position & rotation
-        initialPosition = transform.position + new Vector3(0.5f, 0.5f, 0.5f);
         initialRotation = transform.rotation;
-
-        localPosition = Quaternion.Inverse(tileGroup.initialRotation) * (initialPosition - tileGroup.initialPosition);
         localRotation = Quaternion.Inverse(tileGroup.initialRotation) * initialRotation; 
+
+        initialPosition = transform.position + initialRotation * new Vector3(0.5f, 0.5f, 0.5f);
+        localPosition = Quaternion.Inverse(tileGroup.initialRotation) * (initialPosition - tileGroup.initialPosition);
 
         TileSurface[] surfaces = gameObject.GetComponents<TileSurface>();
         foreach (TileSurface surface in surfaces)

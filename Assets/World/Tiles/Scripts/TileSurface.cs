@@ -180,7 +180,7 @@ public struct TileSurfaceData
         } else
         {
             _mount.SetAngleForSurface(_orientation);
-            Debug.Log($"Set mount rotation for {_orientation}: " + _mount.rotation);
+            //Debug.Log($"Set mount rotation for {_orientation}: " + _mount.rotation);
         }
     }
     
@@ -219,7 +219,7 @@ public struct TileMount
     public void SetAngleForSurface(Directions.Mask surface)
     {
         _rotation = Quaternion.LookRotation(Vector3.right, WorldUtils.ArrayToWorldCoordinates((Vector3)Directions.singleMaskToVector[surface]));
-        Debug.Log($"Set rotation for {surface}, {Directions.singleMaskToVector[surface]}, {WorldUtils.ArrayToWorldCoordinates(Directions.singleMaskToVector[surface])}: " + rotation);
+        //Debug.Log($"Set rotation for {surface}, {Directions.singleMaskToVector[surface]}, {WorldUtils.ArrayToWorldCoordinates(Directions.singleMaskToVector[surface])}: " + rotation);
     }
 }
     

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -21,12 +22,12 @@ using UnityEngine.Tilemaps;
 /// </summary>
 public class TileGroup : MonoBehaviour
 {
-    [SerializeField] protected Quaternion _initialRotation;
+    protected Quaternion _initialRotation;
     public Quaternion initialRotation => _initialRotation;
-    [SerializeField] protected Vector3 _initialPosition;
+    protected Vector3 _initialPosition;
     public Vector3 initialPosition => _initialPosition;
     [SerializeField] protected Pose[] _poses;
-    [SerializeField] ArrayManager arrayManager;
+    [SerializeField] bool pivotOnTileCenter;
 
     protected int _poseIndex = 0;
     public int poseIndex => _poseIndex;
@@ -34,7 +35,7 @@ public class TileGroup : MonoBehaviour
     public Vector3 position => pose.position;
     public Quaternion rotation => pose.rotation;
 
-    public Grid grid;
+    [SerializeField] public Grid grid;
 
     [SerializeField, HideInInspector]
     Tilemap[] tilemapLevels;
@@ -47,11 +48,32 @@ public class TileGroup : MonoBehaviour
 
     void Awake()
     {
-        if (!gameObject.TryGetComponent<Grid>(out grid))
+        if (grid == null)
         {
-            Debug.LogError("TileGroup not attached to a grid object");
+            Debug.LogWarning($"TileGroup {gameObject.name}: Grid field not serialized. Attempting to GetComponent");
+            if (!gameObject.TryGetComponent<Grid>(out grid))
+            {
+                Debug.LogError("Error: Grid not attached to TileGroup");
+            }
         }
 
+    }
+
+    void OnValidate()
+    {
+        if (transform.position != _initialPosition || transform.rotation != _initialRotation)
+        {
+            _initialPosition = transform.position;
+            _initialRotation = transform.rotation;
+        }
+        if (_poses == null || _poses.Length < 1)
+        {
+            _poses = new Pose[]{new Pose(transform.position, transform.rotation, Vector3.zero)};
+        } else if (_poses[0].position != transform.position || _poses[0].rotation != transform.rotation)
+        {
+            Debug.LogWarning("TileGroup: Changed first pose to transform position");
+            _poses[0].SetPose(transform.position, transform.rotation);
+        }
     }
 
     /// <summary>
@@ -86,7 +108,7 @@ public class TileGroup : MonoBehaviour
         foreach (Tilemap tilemap in tilemapLevels)
         {
             GameplayTile[] levelTiles = tilemap.GetComponentsInChildren<GameplayTile>();
-            Debug.Log("Found tilemap: " + tilemap.name + " with " + levelTiles.Length + " tiles");
+            //Debug.Log("Found tilemap: " + tilemap.name + " with " + levelTiles.Length + " tiles");
             foreach (GameplayTile tile in levelTiles)
             {
                 tile.Initialize(this);
@@ -141,10 +163,29 @@ public class TileGroup : MonoBehaviour
 public struct Pose
 {
     [SerializeField] Vector3 _position;
-    [SerializeField] Vector3 _rotation;
+    [SerializeField] Vector3 _eulerAngles;
+    [SerializeField] Vector3 _localPivot;
+    
+    [Tooltip("Zero indexed beat of pose")]
     [SerializeField] int _beat;
 
-    public Vector3 position => _position;
-    public Quaternion rotation => Quaternion.Euler(_rotation);
+    public Pose(Vector3 pos, Quaternion rotation, Vector3 pivot, int beat = 0)
+    {
+        _position = pos;
+        _eulerAngles = rotation.eulerAngles;
+        _localPivot = pivot;
+        _beat = beat;
+    }
+
+    public void SetPose(Vector3 pos, Quaternion rotation)
+    {
+        _position = pos;
+        _eulerAngles = rotation.eulerAngles;
+    }
+
+    public Vector3 position => pivot + rotation * (_position - pivot);
+
+    public Vector3 pivot => _position + _localPivot;
+    public Quaternion rotation => Quaternion.Euler(_eulerAngles);
     public int beat => _beat;
 }

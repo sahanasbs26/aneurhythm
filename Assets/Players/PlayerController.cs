@@ -15,7 +15,6 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] Vector3 basePosition = Vector3Int.zero;
     [SerializeField] Vector3 baseOffset = new(0.5f, 0, 0.5f);
-    Vector3 totalOffset;
     [SerializeReference] GameplayTile startingTile;
     TileSurface currentSurface;
     [SerializeField] PlayerManager playerManager;
@@ -33,19 +32,15 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        basePosition = currentSurface.position;
-        totalOffset = baseOffset + currentSurface.mount.offset;
-        Vector3 visualPosition = currentSurface.transform.position + totalOffset + new Vector3(0.5f, 0.5f, 0.5f);
-        transform.position = visualPosition;
+        transform.position = WorldSurfacePosition(currentSurface);
+        transform.rotation = WorldSurfaceRotation(currentSurface);
     }
 
     public void Initialize()
     {
         currentSurface = startingTile.surfaces[0];
-        basePosition = currentSurface.position;
-        totalOffset = baseOffset + currentSurface.mount.offset;
-        transform.position = basePosition + totalOffset;
-        transform.rotation = currentSurface.mount.rotation;
+        transform.position = WorldSurfacePosition(currentSurface);
+        transform.rotation = WorldSurfaceRotation(currentSurface);
     }
 
     /// <summary>
@@ -120,11 +115,9 @@ public class PlayerController : MonoBehaviour
         if (ArrayManager.FindMoveableTarget(currentSurface, direction, out TileSurface targetSurface))
         {
             currentSurface = targetSurface;
-            basePosition = targetSurface.position;
-            totalOffset = baseOffset + targetSurface.mount.offset;
             //Debug.Log($"Moving to array {gridPosition} world{WorldUtils.ArrayToWorldCoordinates(gridPosition)} with offset {currentSurface.mount.offset} and rotation {currentSurface.mount.rotation}");
             
-            moveDirectionRotation = Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
+            moveDirectionRotation = Quaternion.Inverse(currentSurface.transform.rotation) * Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
             MovePlayer(targetSurface); 
         }
     }
@@ -163,10 +156,9 @@ public class PlayerController : MonoBehaviour
     {
         if (startingTile != null && basePosition != startingTile.position)
         {
+            transform.position = WorldSurfacePosition(startingTile.surfaces[0]);
+            transform.rotation = WorldSurfaceRotation(startingTile.surfaces[0]);
             basePosition = startingTile.position;
-            totalOffset = baseOffset + startingTile.surfaces[0].mount.offset;
-            transform.position = basePosition + totalOffset;
-            transform.rotation = startingTile.surfaces[0].mount.rotation;
         }
     }
 

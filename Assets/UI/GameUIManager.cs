@@ -45,6 +45,7 @@ public class GameUIManager : MonoBehaviour
 
     public void TogglePauseMenu()
     {
+        Debug.LogWarning("Attempted to pause");
         if (!pauseMenu.gameObject.activeInHierarchy)
         {
             OnPause();

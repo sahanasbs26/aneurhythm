@@ -7,21 +7,7 @@ using UnityEngine.Tilemaps;
 /// </summary>
 public class ArrayManager : MonoBehaviour
 {
-    public Grid grid;
-    public GridData gridData;
-    public TileGroup tileGroup;
-
     public static readonly float EPSILON_ROUNDED_SQR_MAGNITUDE = 0.01f; 
-
-
-    void Awake()
-    {
-        if (gridData == null)
-        {
-            Debug.LogError("Assigned grid does not have a GridData attached. Make sure grid was created using Tools->Generate Grid");
-            return;
-        }
-    }
 
     /// <summary>
     /// Logs a warning if the vector is far from an integer position
@@ -31,9 +17,9 @@ public class ArrayManager : MonoBehaviour
     public static Vector3Int RoundAndWarn(Vector3 pos)
     {
         Vector3Int roundedPos = Vector3Int.RoundToInt(pos - new Vector3(0.5f, 0.5f, 0.5f));
-        if ((roundedPos - pos).sqrMagnitude >= EPSILON_ROUNDED_SQR_MAGNITUDE)
+        if ((roundedPos - pos - Vector3.one * 0.5f).sqrMagnitude >= EPSILON_ROUNDED_SQR_MAGNITUDE)
         {
-            Debug.LogWarning($"Warning in ArrayManager Initialization: exact tile position deviates from a grid position by more than {EPSILON_ROUNDED_SQR_MAGNITUDE}");
+            Debug.LogWarning($"Warning for pos {roundedPos - Vector3.one * 0.5f}: exact tile position deviates from a grid position by more than {EPSILON_ROUNDED_SQR_MAGNITUDE}");
         }
         return roundedPos;
     }
@@ -57,7 +43,7 @@ public class ArrayManager : MonoBehaviour
 
         UnlinkTiles(originTiles, neighborTiles);
 
-        Debug.Log("Setting tile neighbors");
+        //Debug.Log("Setting tile neighbors");
         foreach((Vector3Int pos, GameplayTile tile) in originMap)
         {
             HashSet<(Vector3Int, Directions.Mask)> targetPositions = PossibleNeighborPositions(pos, tile);
@@ -67,7 +53,7 @@ public class ArrayManager : MonoBehaviour
             {
                 if (!neighborMap.TryGetValue(targetPos, out GameplayTile target)) continue;
                 AssignNeighbors(tile, target, relativeDirection);
-                Debug.Log("\tTarget found @" + targetPos);
+                //Debug.Log("\tTarget found @" + targetPos);
   
             }
         }
@@ -108,7 +94,7 @@ public class ArrayManager : MonoBehaviour
         //Retrieve "possible" neighboring tile positions based on tiles in direction of port orientations
         foreach(TileSurface surface in tile.surfaces)
         {
-            Debug.Log("\tScanning surfaces of tile @ " + tile.transform.position);
+            //Debug.Log("\tScanning surfaces of tile @ " + tile.transform.position);
             foreach(TilePort port in surface.ports)
             {   
                 //Find target position based off port orientation & add to set of possible positions

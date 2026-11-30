@@ -50,9 +50,8 @@ public class GridGenerator : Editor
     {
         //Create tilemap grid
         Grid grid = obj.AddComponent<Grid>();
-        ArrayManager manager = grid.gameObject.AddComponent<ArrayManager>();
-        manager.gridData = gridData;
-        manager.grid = grid;
+        TileGroup tileGroup = grid.gameObject.AddComponent<TileGroup>();
+        tileGroup.grid = grid;
 
         grid.cellSwizzle = GridLayout.CellSwizzle.XZY;
 

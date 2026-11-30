@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class MovingTile : TileGroup
 {
@@ -11,6 +12,9 @@ public class MovingTile : TileGroup
 
     [Tooltip("Time before pose change finishes where player can hop to the new connections")]
     [SerializeField] float stitchAnticipationTime;
+
+    [Tooltip("Controls interpolation between poses")]
+    [SerializeField] AnimationCurve animationCurve = AnimationCurve.EaseInOut(0, 0, 1f, 1f);
     int nextBeat;
     int patternIndex;
     int patternLoop;
@@ -45,8 +49,14 @@ public class MovingTile : TileGroup
         currentDestination = pose.position;
         currentDestinationRotation = pose.rotation;
 
-        Vector3 initialPos = transform.position;
-        Quaternion initialRotation = transform.rotation;
+        Vector3 p0 = transform.position;
+        Quaternion r0 = transform.rotation;
+        Vector3 p1 = pose.position;
+        Quaternion r1 = pose.rotation;
+        Quaternion fullDR = r1 * Quaternion.Inverse(r0);
+
+        //Extra change in position not associated with rotation about the pivot 
+        Vector3 residual = p1 - (pose.pivot + fullDR * (p0 - pose.pivot));
 
         float elapsedTime = 0;
         bool hasStitched = false;
@@ -59,9 +69,13 @@ public class MovingTile : TileGroup
                 ChangeStitchPose(newIndex);
                 hasStitched = true;
             }
-            float t = elapsedTime / duration;
-            transform.position = Vector3.Lerp(initialPos, pose.position, t);
-            transform.rotation = Quaternion.Lerp(initialRotation, pose.rotation, t);
+            float rawT = Mathf.Clamp01(elapsedTime / duration);
+            float t = animationCurve.Evaluate(rawT);
+
+            Quaternion r = Quaternion.Lerp(r0, r1, t);
+            Quaternion dr = r * Quaternion.Inverse(r0);
+            transform.rotation = r;
+            transform.position = pose.pivot + dr * (p0 - pose.pivot) + residual * t;
 
             elapsedTime += Time.deltaTime;
             yield return null;
