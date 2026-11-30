@@ -13,67 +13,72 @@ public class PlayerController : MonoBehaviour
     [SerializeField] bool isPlayer2 = false;
     public const float defaultMoveTime = 0.1f;
 
-    [SerializeField] Vector3Int gridPosition = Vector3Int.zero;
-    [SerializeField] Vector3 worldOffset;
-    [SerializeReference] TileSurface startingSurface;
+    [SerializeField] Vector3 basePosition = Vector3Int.zero;
+    [SerializeField] Vector3 baseOffset = new(0.5f, 0, 0.5f);
+    [SerializeReference] GameplayTile startingTile;
     TileSurface currentSurface;
     [SerializeField] PlayerManager playerManager;
-    ArrayManager arrayManager => playerManager.arrayManager;
 
     //Handles interpolation coroutine
     Coroutine moveCoroutine = null;
-    Vector3 currentDestination;
-    Quaternion currentRotationDestination;
+    TileSurface currentDestination;
+
+    Quaternion moveDirectionRotation = Quaternion.identity;
 
     void Awake()
     {
         if (!IsValid()) return;
     }
 
-    void Start()
+    void Update()
     {
-        OnStart();
+        transform.position = WorldSurfacePosition(currentSurface);
+        transform.rotation = WorldSurfaceRotation(currentSurface);
     }
 
-    public void OnStart()
+    public void Initialize()
     {
-        currentSurface = startingSurface;
-        MoveToStartingSurface();
+        currentSurface = startingTile.surfaces[0];
+        transform.position = WorldSurfacePosition(currentSurface);
+        transform.rotation = WorldSurfaceRotation(currentSurface);
     }
 
     /// <summary>
     /// Moves player to specified position in array coordinates
     /// </summary>
     /// <param name="arrayCoordinates"></param>
-    void MovePlayer(Vector3 worldPosition, Quaternion rotation)
+    void MovePlayer(TileSurface surface)
     {
         if (moveCoroutine != null)
         {
             StopCoroutine(moveCoroutine);
-            transform.position = currentDestination;
-            transform.rotation = currentRotationDestination;
+            transform.position = WorldSurfacePosition(currentDestination);
+            transform.rotation = WorldSurfaceRotation(currentDestination);
         }
-        moveCoroutine = StartCoroutine(LerpToPosition(worldPosition, rotation));
+        moveCoroutine = StartCoroutine(LerpToSurface(surface));
     }
 
     /// <summary>
     /// Interpolates movement to a new position and rotation. Call as a coroutine.
     /// </summary>
-    IEnumerator LerpToPosition(Vector3 worldCoordinates, Quaternion rotation, float moveDuration = defaultMoveTime)
+    IEnumerator LerpToSurface(TileSurface surface, float moveDuration = defaultMoveTime)
     {
         float elapsedTime = 0;
-        currentDestination = worldCoordinates;
-        currentRotationDestination = rotation;
+        currentDestination = surface;
+
+        Vector3 initialPos = transform.position;
+        Vector3 worldCoordinates = WorldSurfacePosition(surface);
+
+        //Save initial rotation for linear interpolation
+        Quaternion initialRotation = transform.rotation;
+        Quaternion rotation = WorldSurfaceRotation(surface);
 
         //Set initial position for a spherical interpolation (interpolates between two vectors treated as rays along a sphere; must therefore adjust for center pos)
-        Vector3 initialPos = transform.position;
         Vector3 center = (worldCoordinates + initialPos) * 0.5f;
         center -= Vector3.up * (worldCoordinates - initialPos).magnitude / 2.0f;
         Vector3 initialRelCenter = initialPos - center;
         Vector3 finalRelCenter = worldCoordinates - center;
 
-        //Save initial rotation for linear interpolation
-        Quaternion initialRotation = transform.rotation;
         while (elapsedTime < moveDuration)
         {
             float t = elapsedTime / moveDuration;
@@ -106,20 +111,22 @@ public class PlayerController : MonoBehaviour
         //return;
         Vector2 rawInput = value.Get<Vector2>();
         rawInput.x *= -1; //Invert so "D" or "Right" is positive
-        Vector3Int direction = DirectionMaskUtils.Vector3Floor(rawInput);
-        if (arrayManager.FindMoveableTarget(currentSurface, direction, out TileSurface targetSurface))
+        Vector3Int direction = Vector3Int.FloorToInt(rawInput);
+        if (ArrayManager.FindMoveableTarget(currentSurface, direction, out TileSurface targetSurface))
         {
-            gridPosition = targetSurface.parent.arrayPosition;
             currentSurface = targetSurface;
             //Debug.Log($"Moving to array {gridPosition} world{WorldUtils.ArrayToWorldCoordinates(gridPosition)} with offset {currentSurface.mount.offset} and rotation {currentSurface.mount.rotation}");
             
-            Quaternion moveDirectionRotation = Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
-            MovePlayer(
-                WorldUtils.ArrayToWorldCoordinates(gridPosition) + currentSurface.mount.offset + worldOffset, 
-                currentSurface.mount.rotation * moveDirectionRotation
-                ); 
+            moveDirectionRotation = Quaternion.Inverse(currentSurface.transform.rotation) * Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
+            MovePlayer(targetSurface); 
         }
     }
+
+    //Offset of player on its tile
+    Vector3 LocalOffset(TileSurface s) => s.mount.offset + baseOffset + new Vector3(0.5f, 0.5f, 0.5f);
+    Quaternion LocalRotation(TileSurface s) => s.mount.rotation * moveDirectionRotation; 
+    Vector3 WorldSurfacePosition(TileSurface s) => s.transform.position + s.transform.rotation * LocalOffset(s);
+    Quaternion WorldSurfaceRotation(TileSurface s) => s.transform.rotation * LocalRotation(s);
 
     /// <summary>
     /// Checks whether serialized fields are set properly
@@ -132,9 +139,9 @@ public class PlayerController : MonoBehaviour
             Debug.LogError($"Error in {(string)this}: playerManager is not assigned");
             isError = true;
         }
-        if (startingSurface == null)
+        if (startingTile == null)
         {
-            Debug.LogError($"Error in {(string)this}: startingSurface is not assigned");
+            Debug.LogError($"Error in {(string)this}: startingTile is not assigned");
             isError = true;
         }
         return isError;
@@ -147,11 +154,11 @@ public class PlayerController : MonoBehaviour
 
     void MoveToStartingSurface()
     {
-        if (startingSurface != null && gridPosition != startingSurface.parent.arrayPosition)
+        if (startingTile != null && basePosition != startingTile.position)
         {
-            gridPosition = startingSurface.parent.arrayPosition;
-            transform.position = WorldUtils.ArrayToWorldCoordinates(gridPosition) + startingSurface.mount.offset + worldOffset;
-            transform.rotation = startingSurface.mount.rotation;
+            transform.position = WorldSurfacePosition(startingTile.surfaces[0]);
+            transform.rotation = WorldSurfaceRotation(startingTile.surfaces[0]);
+            basePosition = startingTile.position;
         }
     }
 

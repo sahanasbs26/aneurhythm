@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEditor;
 using System.IO;
-using UnityEngine.Tilemaps;
-using Unity.VisualScripting;
 
 /// <summary>
 /// Generates a 3D tilemap grid.
@@ -52,9 +50,8 @@ public class GridGenerator : Editor
     {
         //Create tilemap grid
         Grid grid = obj.AddComponent<Grid>();
-        ArrayManager manager = grid.AddComponent<ArrayManager>();
-        manager.gridData = gridData;
-        manager.grid = grid;
+        TileGroup tileGroup = grid.gameObject.AddComponent<TileGroup>();
+        tileGroup.grid = grid;
 
         grid.cellSwizzle = GridLayout.CellSwizzle.XZY;
 
