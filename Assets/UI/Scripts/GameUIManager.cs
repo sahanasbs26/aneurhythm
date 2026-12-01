@@ -13,6 +13,7 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] BeatManager beatManager;
     [SerializeField] InputManager inputManager;
     [SerializeField] PlayerManager playerManager;
+    [SerializeField] RectTransform settingsMenu;
 
     GameObject calibrationUI;
 
@@ -20,6 +21,7 @@ public class GameUIManager : MonoBehaviour
     {
         inputManager = GetComponent<InputManager>();
         pauseMenu.gameObject.SetActive(false);
+        settingsMenu.gameObject.SetActive(false);
         beatManager = songManager.gameObject.GetComponent<BeatManager>();
     }
 
@@ -34,6 +36,7 @@ public class GameUIManager : MonoBehaviour
             calibrationUI = Instantiate(calibrationPrefab, calibrationParent);
             inputManager.calibrationManager = calibrationUI.GetComponentInChildren<CalibrationBeatManager>();
             pauseMenu.gameObject.SetActive(false);
+            settingsMenu.gameObject.SetActive(false);
             Debug.Log("Inputmanager null?: " + inputManager == null);
             inputManager.SwitchToCalibrationControls();
         } else
@@ -45,7 +48,6 @@ public class GameUIManager : MonoBehaviour
 
     public void TogglePauseMenu()
     {
-        Debug.LogWarning("Attempted to pause");
         if (!pauseMenu.gameObject.activeInHierarchy)
         {
             OnPause();
@@ -67,9 +69,24 @@ public class GameUIManager : MonoBehaviour
     void OnPause()
     {
         pauseMenu.gameObject.SetActive(true);
+        settingsMenu.gameObject.SetActive(false);
         songManager.OnPause();
         inputManager.SwitchToUiControls();
         if (calibrationUI != null) ToggleCalibration();
+    }
+
+    public void ToggleSettings()
+    {
+        if (calibrationUI != null) ToggleCalibration();
+        if (!settingsMenu.gameObject.activeInHierarchy)
+        {
+            pauseMenu.gameObject.SetActive(false);
+            settingsMenu.gameObject.SetActive(true);
+        } else
+        {
+            settingsMenu.gameObject.SetActive(false);
+            pauseMenu.gameObject.SetActive(true);
+        }
     }
 
     void OnResume()

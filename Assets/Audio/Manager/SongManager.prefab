@@ -51,10 +51,10 @@ MonoBehaviour:
   audioSource: {fileID: 4945594516828591320}
   pickupBeats: 4
   bpm: 120
+  beatsPerLoop: 8
   beatsPerMeasure: 4
   startDelay: 1
   resumeDelay: 1
-  beatsPerLoop: 8
 --- !u!114 &2695938281756041104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70,6 +70,9 @@ MonoBehaviour:
   beatSpacingFraction: 0.2
   player1: {fileID: 8646600426938879317}
   player2: {fileID: 795214866526124082}
+  onBeat:
+    m_PersistentCalls:
+      m_Calls: []
   beatDespawnWindow: 0.15
   beatHitWindow: 0.15
   beatPattern:
@@ -91,7 +94,7 @@ AudioSource:
   m_GameObject: {fileID: 2099304517688884663}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 4910734618014798181, guid: 4e6dbd9c2ff3e479684021bb85f01606, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: c65af59ee32dc48ea98566504aae8d13, type: 3}
   m_PlayOnAwake: 0
