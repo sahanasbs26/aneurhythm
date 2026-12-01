@@ -183,7 +183,7 @@ public struct TileSurfaceData
             Debug.LogError("Error in TileSurface: orientation must include exactly one direction");
         } else
         {
-            _mount.SetAngleForSurface(_orientation);
+            //_mount.SetAngleForSurface(_orientation);
             //Debug.Log($"Set mount rotation for {_orientation}: " + _mount.rotation);
         }
     }
