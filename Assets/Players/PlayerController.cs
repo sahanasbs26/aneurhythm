@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 /// <summary>
@@ -26,6 +28,9 @@ public class PlayerController : MonoBehaviour
     TileSurface currentDestination;
 
     Quaternion moveDirectionRotation = Quaternion.identity;
+
+    [NonSerialized] public bool hasEnteredWinTile;
+    public UnityEvent onEnterWinTile;
 
     void Awake()
     {

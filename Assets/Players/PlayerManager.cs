@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 /// <summary>
@@ -18,6 +19,9 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] bool bypassBeatCheck = false;
     int lives;
 
+    public UnityEvent onWin;
+    public UnityEvent onLose;
+
     public enum PlayerID {P1, P2};
 
     void Awake()
@@ -28,6 +32,8 @@ public class PlayerManager : MonoBehaviour
     void Start()
     {
         lives = startingLives;
+        player1.onEnterWinTile.AddListener(OnEnterWinTile);
+        player2.onEnterWinTile.AddListener(OnEnterWinTile);
     }
 
     //TODO: Add win state check
@@ -41,6 +47,15 @@ public class PlayerManager : MonoBehaviour
         {
             //Debug.Log($"{player.HumanName()} Misstep: {error*1000}ms");
             lives--;
+        }
+    }
+
+    public void OnEnterWinTile()
+    {
+        if (player1.hasEnteredWinTile && player2.hasEnteredWinTile)
+        {
+            Debug.Log("You win!");
+            onWin.Invoke();
         }
     }
 
