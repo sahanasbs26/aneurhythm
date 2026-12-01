@@ -11,13 +11,15 @@ public class PlayerController : MonoBehaviour
     [Tooltip("If true, will control player 2, otherwise controls player 1")]
     //stupid but it works
     [SerializeField] bool isPlayer2 = false;
-    public const float defaultMoveTime = 0.1f;
+    public const float defaultMoveTime = 0.2f;
 
     [SerializeField] Vector3 basePosition = Vector3Int.zero;
     [SerializeField] Vector3 baseOffset = new(0.5f, 0, 0.5f);
     [SerializeReference] GameplayTile startingTile;
     TileSurface currentSurface;
     [SerializeField] PlayerManager playerManager;
+
+    [SerializeField] PlayerAnimations playerAnimations;
 
     //Handles interpolation coroutine
     Coroutine moveCoroutine = null;
@@ -32,6 +34,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (moveCoroutine != null) return;
         transform.position = WorldSurfacePosition(currentSurface);
         transform.rotation = WorldSurfaceRotation(currentSurface);
     }
@@ -67,32 +70,31 @@ public class PlayerController : MonoBehaviour
         currentDestination = surface;
 
         Vector3 initialPos = transform.position;
-        Vector3 worldCoordinates = WorldSurfacePosition(surface);
 
         //Save initial rotation for linear interpolation
         Quaternion initialRotation = transform.rotation;
-        Quaternion rotation = WorldSurfaceRotation(surface);
 
         //Set initial position for a spherical interpolation (interpolates between two vectors treated as rays along a sphere; must therefore adjust for center pos)
-        Vector3 center = (worldCoordinates + initialPos) * 0.5f;
-        center -= Vector3.up * (worldCoordinates - initialPos).magnitude / 2.0f;
-        Vector3 initialRelCenter = initialPos - center;
-        Vector3 finalRelCenter = worldCoordinates - center;
+        // Vector3 center = (finalPos + initialPos) * 0.5f;
+        // center -= Vector3.up * (finalPos - initialPos).magnitude / 2.0f;
+        // Vector3 initialRelCenter = initialPos - center;
+        // Vector3 finalRelCenter = finalPos - center;
 
         while (elapsedTime < moveDuration)
         {
             float t = elapsedTime / moveDuration;
 
-            transform.position = center + Vector3.Slerp(initialRelCenter, finalRelCenter, t);
+            // transform.position = center + Vector3.Slerp(initialRelCenter, finalRelCenter, t);
+            transform.position = Vector3.Lerp(initialPos, WorldSurfacePosition(currentDestination), t);
 
-            transform.rotation = Quaternion.Lerp(initialRotation, rotation, t);
+            transform.rotation = Quaternion.Lerp(initialRotation, WorldSurfaceRotation(currentDestination), t);
 
             elapsedTime += Time.deltaTime;
             yield return null;
         }
 
-        transform.position = worldCoordinates;
-        transform.rotation = rotation;
+        transform.position = WorldSurfacePosition(currentDestination);
+        transform.rotation = WorldSurfaceRotation(currentDestination);
         moveCoroutine = null;
     }
 
@@ -114,11 +116,12 @@ public class PlayerController : MonoBehaviour
         Vector3Int direction = Vector3Int.FloorToInt(rawInput);
         if (ArrayManager.FindMoveableTarget(currentSurface, direction, out TileSurface targetSurface))
         {
-            currentSurface = targetSurface;
             //Debug.Log($"Moving to array {gridPosition} world{WorldUtils.ArrayToWorldCoordinates(gridPosition)} with offset {currentSurface.mount.offset} and rotation {currentSurface.mount.rotation}");
             
             moveDirectionRotation = Quaternion.Inverse(currentSurface.transform.rotation) * Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
+            playerAnimations.WalkForDuration(defaultMoveTime);
             MovePlayer(targetSurface); 
+            currentSurface = targetSurface;
         }
     }
 
@@ -142,6 +145,11 @@ public class PlayerController : MonoBehaviour
         if (startingTile == null)
         {
             Debug.LogError($"Error in {(string)this}: startingTile is not assigned");
+            isError = true;
+        }
+        if (playerAnimations == null)
+        {
+            Debug.LogError($"Error in {(string)this}: playerAnimations is not assigned");
             isError = true;
         }
         return isError;
