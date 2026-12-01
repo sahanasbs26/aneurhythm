@@ -26,7 +26,7 @@ public class CalibrationBeatManager : BeatManager
     float inputAudioDelay = 0;
 
     //How much to change the delay when pressing left or right in seconds
-    [SerializeField] float delayChangePerMovement = 0.5f / 1000f;
+    [SerializeField] float delayChangePerMovement = 0.1f / 1000f;
     //How much to change the delay when clicking the +/- button in seconds
     [SerializeField] float delayChangePerButton = 2.0f / 1000f;
     float delayChange = 0;

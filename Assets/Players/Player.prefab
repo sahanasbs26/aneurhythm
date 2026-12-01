@@ -139,7 +139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   isPlayer2: 0
   basePosition: {x: 0, y: 0, z: 0}
-  baseOffset: {x: 0.5, y: 1, z: 0.5}
+  baseOffset: {x: 0.5, y: 0.5, z: 0.5}
   startingTile: {fileID: 0}
   playerManager: {fileID: 0}
   playerAnimations: {fileID: 7504266175040051411}
