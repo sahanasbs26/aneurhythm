@@ -127,7 +127,7 @@ public class PlayerController : MonoBehaviour
 
     //Offset of player on its tile
     Vector3 LocalOffset(TileSurface s) => s.mount.offset + baseOffset + new Vector3(0.5f, 0.5f, 0.5f);
-    Quaternion LocalRotation(TileSurface s) => s.mount.rotation * moveDirectionRotation; 
+    Quaternion LocalRotation(TileSurface s) => s.mount.rotation * moveDirectionRotation * Quaternion.Inverse(s.parentTile.initialRotation); 
     Vector3 WorldSurfacePosition(TileSurface s) => s.transform.position + s.transform.rotation * LocalOffset(s);
     Quaternion WorldSurfaceRotation(TileSurface s) => s.transform.rotation * LocalRotation(s);
 
