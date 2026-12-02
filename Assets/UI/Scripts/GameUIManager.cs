@@ -11,6 +11,7 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] RectTransform pauseMenu;
     [SerializeField] RectTransform settingsMenu;
     [SerializeField] RectTransform winMenu;
+    [SerializeField] RectTransform loseMenu;
 
     [Header("Rhythm Fields")]
     [SerializeField] SongManager songManager;
@@ -77,7 +78,10 @@ public class GameUIManager : MonoBehaviour
     {
 
         pauseMenu.gameObject.SetActive(false);
+        loseMenu.gameObject.SetActive(false);
         noteScrollerUI.gameObject.SetActive(true);
+        pauseButton.gameObject.SetActive(true);
+        
         inputManager.SwitchToGameplayControls();
         songManager.OnRestart();
         playerManager.OnRestart();
@@ -119,6 +123,16 @@ public class GameUIManager : MonoBehaviour
     public void OnWin()
     {
         winMenu.gameObject.SetActive(true);
+        pauseMenu.gameObject.SetActive(false);
+        pauseButton.gameObject.SetActive(false);
+        noteScrollerUI.gameObject.SetActive(false);
+        songManager.OnPause();
+        inputManager.SwitchToUiControls();
+    }
+
+    public void OnLose()
+    {
+        loseMenu.gameObject.SetActive(true);
         pauseMenu.gameObject.SetActive(false);
         pauseButton.gameObject.SetActive(false);
         noteScrollerUI.gameObject.SetActive(false);
