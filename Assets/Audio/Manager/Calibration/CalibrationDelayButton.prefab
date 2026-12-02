@@ -150,7 +150,7 @@ GameObject:
   - component: {fileID: 4672709423926527367}
   - component: {fileID: 4164744236864263111}
   m_Layer: 5
-  m_Name: Button
+  m_Name: CalibrationDelayButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
