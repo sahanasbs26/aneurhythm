@@ -154,6 +154,8 @@ public class TileGroup : MonoBehaviour
     /// </summary>
     public void InitializeTiles()
     {
+        _initialPosition = transform.position;
+        _initialRotation = transform.rotation;
         _tiles = new List<GameplayTile>();
         tilemapLevels = grid.GetComponentsInChildren<Tilemap>(); 
         foreach (Tilemap tilemap in tilemapLevels)
