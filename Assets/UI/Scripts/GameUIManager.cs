@@ -6,23 +6,39 @@ using UnityEngine;
 /// </summary>
 public class GameUIManager : MonoBehaviour
 {
+    [Header("Menus")]
+    [SerializeField] RectTransform pauseButton;
     [SerializeField] RectTransform pauseMenu;
-    [SerializeField] GameObject calibrationPrefab;
-    [SerializeField] RectTransform calibrationParent;
+    [SerializeField] RectTransform settingsMenu;
+    [SerializeField] RectTransform winMenu;
+
+    [Header("Rhythm Fields")]
     [SerializeField] SongManager songManager;
     [SerializeField] BeatManager beatManager;
+    [SerializeField] RectTransform noteScrollerUI;
+    [SerializeField] GameObject calibrationPrefab;
+    [SerializeField] RectTransform calibrationParent;
+
+    [Header("Player")]
     [SerializeField] InputManager inputManager;
     [SerializeField] PlayerManager playerManager;
-    [SerializeField] RectTransform settingsMenu;
+
 
     GameObject calibrationUI;
 
     void Awake()
     {
         inputManager = GetComponent<InputManager>();
+        beatManager = songManager.gameObject.GetComponent<BeatManager>();
+    }
+
+    void Start()
+    {
         pauseMenu.gameObject.SetActive(false);
         settingsMenu.gameObject.SetActive(false);
-        beatManager = songManager.gameObject.GetComponent<BeatManager>();
+        winMenu.gameObject.SetActive(false);
+        noteScrollerUI.gameObject.SetActive(true);
+        inputManager.SwitchToGameplayControls();
     }
 
 
@@ -61,6 +77,7 @@ public class GameUIManager : MonoBehaviour
     {
 
         pauseMenu.gameObject.SetActive(false);
+        noteScrollerUI.gameObject.SetActive(true);
         inputManager.SwitchToGameplayControls();
         songManager.OnRestart();
         playerManager.OnRestart();
@@ -70,6 +87,7 @@ public class GameUIManager : MonoBehaviour
     {
         pauseMenu.gameObject.SetActive(true);
         settingsMenu.gameObject.SetActive(false);
+        noteScrollerUI.gameObject.SetActive(false);
         songManager.OnPause();
         inputManager.SwitchToUiControls();
         if (calibrationUI != null) ToggleCalibration();
@@ -92,9 +110,20 @@ public class GameUIManager : MonoBehaviour
     void OnResume()
     {
         pauseMenu.gameObject.SetActive(false);
+        noteScrollerUI.gameObject.SetActive(true);
         songManager.OnResume();
         inputManager.SwitchToGameplayControls();
 
+    }
+
+    public void OnWin()
+    {
+        winMenu.gameObject.SetActive(true);
+        pauseMenu.gameObject.SetActive(false);
+        pauseButton.gameObject.SetActive(false);
+        noteScrollerUI.gameObject.SetActive(false);
+        songManager.OnPause();
+        inputManager.SwitchToUiControls();
     }
 
 }

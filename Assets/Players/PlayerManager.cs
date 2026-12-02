@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
@@ -24,6 +25,8 @@ public class PlayerManager : MonoBehaviour
 
     public enum PlayerID {P1, P2};
 
+    bool hasWon = false;
+
     void Awake()
     {
         if (!isValid()) return;
@@ -34,19 +37,24 @@ public class PlayerManager : MonoBehaviour
         lives = startingLives;
         player1.onEnterWinTile.AddListener(OnEnterWinTile);
         player2.onEnterWinTile.AddListener(OnEnterWinTile);
+        hasWon = false;
     }
 
     //TODO: Add win state check
     public void OnMove(InputValue value, PlayerID player)
     {
         float error;
-        if (bypassBeatCheck || beatManager.HitBeat(player, out error))
+        if (bypassBeatCheck || beatManager.HitBeat(player, out error) && !hasWon)
         {
             (player == PlayerID.P1 ? player1 : player2).OnMove(value);
-        } else
+        } else if (!hasWon)
         {
             //Debug.Log($"{player.HumanName()} Misstep: {error*1000}ms");
             lives--;
+            if (lives == 0)
+            {
+                onLose.Invoke();
+            }
         }
     }
 
