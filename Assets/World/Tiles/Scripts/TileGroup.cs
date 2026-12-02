@@ -105,6 +105,11 @@ public class TileGroup : MonoBehaviour
 
     }
 
+    public virtual void OnStart()
+    {
+        
+    }
+
     void OnValidate()
     {
         if (transform.position != _initialPosition || transform.rotation != _initialRotation)

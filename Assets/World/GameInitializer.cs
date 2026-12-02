@@ -19,4 +19,12 @@ public class GameInitializer : MonoBehaviour
         foreach(TileGroup tileGroup in tileGroups) tileGroup.InitializeGroup();
         foreach(PlayerController player in players) player.Initialize();
     }
+
+    public void RestartMovingTiles()
+    {
+        foreach(TileGroup tileGroup in tileGroups)
+        {
+            tileGroup.OnStart();
+        }
+    }
 }

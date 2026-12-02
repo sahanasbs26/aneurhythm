@@ -19,6 +19,18 @@ public class MovingTile : TileGroup
     int patternLoop;
     Pose[] beatPattern => _poses;
 
+    void Start()
+    {
+        OnStart();
+    }
+
+    public override void OnStart()
+    {
+        nextBeat = 0;
+        patternIndex = 0;
+        patternLoop = 0;
+    }
+
     // Update is called once per frame
     void Update()
     {
