@@ -2058,6 +2058,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1344849020111510362, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
+      propertyPath: m_fontSize
+      value: 54
+      objectReference: {fileID: 0}
+    - target: {fileID: 1344849020111510362, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 54
+      objectReference: {fileID: 0}
     - target: {fileID: 1717136907152620224, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -2077,6 +2085,14 @@ PrefabInstance:
     - target: {fileID: 1717136907152620224, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -194.625
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431055592637691264, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
+      propertyPath: m_fontSize
+      value: 54
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431055592637691264, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 54
       objectReference: {fileID: 0}
     - target: {fileID: 4867189356283184746, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2111,6 +2127,14 @@ PrefabInstance:
         Bird''s Nest from Poly by Google on Poly Pizza
 
         Basic Platformer Tile Pack by Loafbrr on itch.io '
+      objectReference: {fileID: 0}
+    - target: {fileID: 5650104507871382188, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
+      propertyPath: m_fontSize
+      value: 54
+      objectReference: {fileID: 0}
+    - target: {fileID: 5650104507871382188, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 54
       objectReference: {fileID: 0}
     - target: {fileID: 6056992500014409553, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
       propertyPath: m_Pivot.x
