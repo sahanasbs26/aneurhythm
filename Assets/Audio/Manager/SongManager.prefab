@@ -70,9 +70,6 @@ MonoBehaviour:
   beatSpacingFraction: 0.2
   player1: {fileID: 8646600426938879317}
   player2: {fileID: 795214866526124082}
-  onBeat:
-    m_PersistentCalls:
-      m_Calls: []
   beatDespawnWindow: 0.15
   beatHitWindow: 0.15
   beatPattern:
@@ -81,10 +78,26 @@ MonoBehaviour:
   - positionInBeats: 1
     isPlayer2: 1
   - positionInBeats: 2
-    isPlayer2: 1
+    isPlayer2: 0
   - positionInBeats: 3
     isPlayer2: 1
   patternLengthBeats: 4
+  beatLookAhead: 1
+  onBeat:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: HeartAnimator, Assembly-CSharp
+        m_MethodName: OnBeat
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!82 &4945594516828591320
 AudioSource:
   m_ObjectHideFlags: 0

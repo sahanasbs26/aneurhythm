@@ -34,11 +34,17 @@ public class ArrayManager : MonoBehaviour
         Dictionary<Vector3Int, GameplayTile> neighborMap = new Dictionary<Vector3Int, GameplayTile>();
         foreach (GameplayTile tile in originTiles)
         {
-            originMap.Add(RoundAndWarn(tile.position), tile);
+            if (!originMap.TryAdd(RoundAndWarn(tile.position), tile))
+            {
+                Debug.Log($"Item with same pos already exists at {tile.position}, rounded {RoundAndWarn(tile.position)}", tile.gameObject);   
+            }
         }
         foreach (GameplayTile tile in neighborTiles)
         {
-            neighborMap.Add(RoundAndWarn(tile.position), tile);
+            if (!neighborMap.TryAdd(RoundAndWarn(tile.position), tile))
+            {
+                Debug.Log($"Item with same pos already exists at {tile.position}, rounded {RoundAndWarn(tile.position)}", tile.gameObject);   
+            }
         }
 
         UnlinkTiles(originTiles, neighborTiles);
