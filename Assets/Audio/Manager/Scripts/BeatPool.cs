@@ -40,6 +40,8 @@ public class BeatPool : MonoBehaviour
     void OnGetFromPool(Beat beat)
     {
         beat.gameObject.SetActive(true);
+        beat.isFading = false;
+        beat.SetOpacity(1f);
     }
 
     void OnReleaseFromPool(Beat beat)

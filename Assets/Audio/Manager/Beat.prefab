@@ -90,6 +90,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Beat
   positionInBeats: 0
+  animator: {fileID: 4928591931596973563}
+  hitTriggerName: Hit
+  fadeDuration: 0.4
+  hitAnimationClip: {fileID: 7400000, guid: 6cad43987b2c84be188947b7f3bcff80, type: 2}
 --- !u!95 &4928591931596973563
 Animator:
   serializedVersion: 7

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 
 /// <summary>
@@ -24,6 +25,8 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] InputManager inputManager;
     [SerializeField] PlayerManager playerManager;
 
+    public UnityEvent onStart;
+
 
     GameObject calibrationUI;
 
@@ -40,6 +43,7 @@ public class GameUIManager : MonoBehaviour
         winMenu.gameObject.SetActive(false);
         noteScrollerUI.gameObject.SetActive(true);
         inputManager.SwitchToGameplayControls();
+        onStart.Invoke();
     }
 
 
@@ -85,6 +89,7 @@ public class GameUIManager : MonoBehaviour
         inputManager.SwitchToGameplayControls();
         songManager.OnRestart();
         playerManager.OnRestart();
+        onStart.Invoke();
     }
 
     void OnPause()

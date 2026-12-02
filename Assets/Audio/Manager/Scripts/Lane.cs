@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -109,10 +110,69 @@ public class Lane : MonoBehaviour
         queue.Enqueue(beat);
     }
 
+    /// <summary>
+    /// Dequeues beat, plays the beat's hit animation, then releases after animation finishes.
+    /// </summary>
+    public void HitDequeue()
+    {
+        if (IsEmpty()) return;
+        Beat beat = queue.Dequeue();
+        beat.animator.SetTrigger(beat.hitTriggerName);
+        StartCoroutine(ScheduledRelease(beat, beat.hitClipLength));
+    }
+
     public void Dequeue()
     {
         if (IsEmpty()) return;
         pool.Release(queue.Dequeue());
+    }
+
+    public void MissDequeue()
+    {
+        if (IsEmpty()) return;
+        Beat beat = queue.Dequeue();
+        StartCoroutine(FadeRelease(beat, beat.fadeDuration));
+    }
+
+    public void FadeBeat(Beat beat, float time)
+    {
+        if (beat.isFading) return;
+        beat.isFading = true;
+        StartCoroutine(Fade(beat, time));
+    }
+
+    IEnumerator Fade(Beat beat, float time)
+    {
+        float elapsedTime = 0;
+        while (elapsedTime < time)
+        {
+            float t = elapsedTime / time;
+            beat.SetOpacity(1 - t);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        yield return null;
+    }
+
+    public IEnumerator FadeRelease(Beat beat, float time)
+    {
+        float elapsedTime = 0;
+        while (elapsedTime < time)
+        {
+            float t = elapsedTime / time;
+            beat.SetOpacity(1 - t);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        pool.Release(beat);
+        yield return null;
+    }
+
+    IEnumerator ScheduledRelease(Beat beat, float time)
+    {
+        yield return new WaitForSeconds(time);
+        pool.Release(beat);
+        yield return null;
     }
 
     /// <summary>

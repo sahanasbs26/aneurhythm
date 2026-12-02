@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9369f850ae4f01f4694b8acf18feae9f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: aae12c4ba2c8b4e4088e52535f0427a6, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -91,9 +91,9 @@ MonoBehaviour:
   heartImage: {fileID: 989102696598688125}
   heartPrefab: {fileID: 8573448107854055998}
   heartSprites:
-  - {fileID: 21300000, guid: 9369f850ae4f01f4694b8acf18feae9f, type: 3}
-  - {fileID: 21300000, guid: e895fa06992d87c48be50926bc95fafe, type: 3}
-  - {fileID: 21300000, guid: 76075521973dcc447bc3bef47627219b, type: 3}
-  minScale: 0.9
-  maxScale: 1.1
-  speed: 3
+  - {fileID: 21300000, guid: aae12c4ba2c8b4e4088e52535f0427a6, type: 3}
+  - {fileID: 21300000, guid: 692d29bf738764f21b5fab854260d468, type: 3}
+  - {fileID: 21300000, guid: fc9867b947ed54fd5aeedef3454136b6, type: 3}
+  - {fileID: 21300000, guid: f6fa53196759c47d38a21d97ef5614a7, type: 3}
+  pulseScale: 1.1
+  pulseTime: 0.25

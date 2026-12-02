@@ -1,4 +1,5 @@
 using System;
+using System.Reflection.Emit;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -14,9 +15,6 @@ public class BeatManager : MonoBehaviour
     [SerializeField] protected Lane player1;
     [SerializeField] protected Lane player2;
     protected Lane[] lanes;
-
-    [SerializeField] public UnityEvent onBeat;
-
 
     [Header("Beat Pattern Properties")]
     [Tooltip("In seconds; period after beat hits before despawning beat")]
@@ -34,6 +32,12 @@ public class BeatManager : MonoBehaviour
     int patternIndex;
     // How many times the beat pattern has looped
     int patternLoop;
+
+    //How many beats to look forward when invoking onBeat
+    [SerializeField] float beatLookAhead = 1;
+
+    public UnityEvent<float> onBeat;
+    int beatIndex = 0;
 
     void Awake()
     {
@@ -69,6 +73,7 @@ public class BeatManager : MonoBehaviour
         patternIndex = 0;
         patternLoop = 0;
         nextBeat = 0;
+        beatIndex = 0;
         foreach (Lane lane in lanes) lane.Clear();
     }
 
@@ -91,10 +96,22 @@ public class BeatManager : MonoBehaviour
             nextBeat = patternLoop * patternLengthBeats + beatPattern[patternIndex].positionInBeats;
         }
 
+        float beatsUntilNextBeat = (float)(beatIndex + delayBeats - now);
+        if (beatsUntilNextBeat <= beatLookAhead)
+        {
+            beatIndex++;
+            onBeat.Invoke(beatsUntilNextBeat * (float)songManager.timePerBeat);
+        }
+
         foreach (Lane lane in lanes)
         {    
             //Update positions of spawned beats
             lane.UpdatePos(now, delayBeats);
+
+            if (!lane.IsEmpty() && BeatError(lane.Peek().positionInBeats) > 0)
+            {
+                lane.FadeBeat(lane.Peek(), (float)beatDespawnWindow);
+            }
 
             //TODO: Have judgment class destroy missed beats
             //  After a waiting for the player to attempt to hit the beat, destroy
@@ -128,7 +145,7 @@ public class BeatManager : MonoBehaviour
         //positive = late, negative = early
         if (Mathf.Abs(error) <= beatHitWindow)
         {
-            lane.Dequeue();
+            lane.HitDequeue();
             return true;
         }
         return false;
