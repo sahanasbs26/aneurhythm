@@ -418,6 +418,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1862343589539361990, guid: b6b658edd9f764fe681a3b9c348ea5f0, type: 3}
+      propertyPath: bpm
+      value: 112
+      objectReference: {fileID: 0}
     - target: {fileID: 2632956535395004279, guid: b6b658edd9f764fe681a3b9c348ea5f0, type: 3}
       propertyPath: startingTile
       value: 
@@ -458,6 +462,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 9117626270804077817, guid: b6b658edd9f764fe681a3b9c348ea5f0, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: b3fc9eb5dfccf4978a3a87c6ef469b33, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -765,6 +773,26 @@ PrefabInstance:
     - target: {fileID: 4136428597192807925, guid: b7af268697a1f489da437809034c0e91, type: 3}
       propertyPath: m_Name
       value: Flat Level Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424672227861768533, guid: b7af268697a1f489da437809034c0e91, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424672227861768533, guid: b7af268697a1f489da437809034c0e91, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424672227861768533, guid: b7af268697a1f489da437809034c0e91, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424672227861768533, guid: b7af268697a1f489da437809034c0e91, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424672227861768533, guid: b7af268697a1f489da437809034c0e91, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: 9013119871758665573, guid: b7af268697a1f489da437809034c0e91, type: 3}
       propertyPath: m_Name

@@ -3317,6 +3317,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1862343589539361990, guid: b6b658edd9f764fe681a3b9c348ea5f0, type: 3}
+      propertyPath: bpm
+      value: 115
+      objectReference: {fileID: 0}
     - target: {fileID: 2252922822085699505, guid: b6b658edd9f764fe681a3b9c348ea5f0, type: 3}
       propertyPath: beatPattern.Array.size
       value: 8
@@ -3461,6 +3465,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 9117626270804077817, guid: b6b658edd9f764fe681a3b9c348ea5f0, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 0a5e9f6c1b6c1463d8b3df1992c55e2f, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
