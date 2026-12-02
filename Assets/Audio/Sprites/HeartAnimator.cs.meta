@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 3ff502bc12638f540bdf979f4fe4a4fa
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - heartImage: {instanceID: 0}
+  - heartPrefab: {fileID: 8573448107854055998, guid: 9fe83504522c84d4485eff5d7d66a1e6, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
