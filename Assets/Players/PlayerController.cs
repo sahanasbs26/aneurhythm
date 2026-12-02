@@ -123,7 +123,8 @@ public class PlayerController : MonoBehaviour
         {
             //Debug.Log($"Moving to array {gridPosition} world{WorldUtils.ArrayToWorldCoordinates(gridPosition)} with offset {currentSurface.mount.offset} and rotation {currentSurface.mount.rotation}");
             
-            moveDirectionRotation = Quaternion.Inverse(currentSurface.transform.rotation) * Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
+            moveDirectionRotation = Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
+            //moveDirectionRotation = Quaternion.Inverse(currentSurface.transform.rotation) * Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
             playerAnimations.WalkForDuration(defaultMoveTime);
             MovePlayer(targetSurface); 
             currentSurface = targetSurface;
@@ -162,7 +163,7 @@ public class PlayerController : MonoBehaviour
 
     void OnValidate()
     {
-        MoveToStartingSurface();
+        //MoveToStartingSurface();
     }
 
     void MoveToStartingSurface()
