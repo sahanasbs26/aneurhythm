@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e191faeade8544a0ab49a1dd5d4fd20a, type: 3}
   m_Name: GridData
   m_EditorClassIdentifier: Assembly-CSharp::GridData
-  prefabName: test
+  prefabName: tutorial
   height: 5
   bounds:
     m_Position: {x: 0, y: 0, z: 0}
