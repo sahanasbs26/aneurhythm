@@ -25,6 +25,26 @@ public class ArrayManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Returns only tiles that are a direct child of the parent transform. 
+    /// (As opposed to GetComponentsInChildren which searches recursively through children)
+    /// Allows nesting of TileGroups.
+    /// </summary>
+    /// <param name="parent"></param>
+    /// <returns></returns>
+    public static List<T> GetComponentsInDirectChildren<T>(Transform parent)
+    {
+        List<T> components = new List<T>();
+        foreach(Transform child in parent)
+        {
+            if (child.TryGetComponent<T>(out T component))
+            {  
+                components.Add(component);
+            }
+        }
+        return components;
+    }
+
+    /// <summary>
     /// Sets the neighbors of all adjacent matching ports.
     /// ?Check performance 
     /// </summary>

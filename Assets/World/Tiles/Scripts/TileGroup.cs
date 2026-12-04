@@ -34,13 +34,17 @@ public class TileGroup : MonoBehaviour
     protected int _poseIndex = 0;
     public int poseIndex => _poseIndex;
     public Pose pose => _poses[_poseIndex];
-    public Vector3 position => pivot + rotation * (pose.position - pivot);
-    public Quaternion rotation => pose.rotation;
+    public bool poseIsLocal = false;
+
+    public Vector3 PositionOf(Pose pose) { return pose.position + (poseIsLocal ? _initialPosition : Vector3.zero); }
+    public Quaternion RotationOf(Pose pose) { return (poseIsLocal ? _initialRotation : Quaternion.identity) * pose.rotation; }
+    public Vector3 position => pivot + rotation * (PositionOf(pose) - pivot);
+    public Quaternion rotation => RotationOf(pose);
 
     [SerializeField] public Grid grid;
 
     [SerializeField, HideInInspector]
-    Tilemap[] tilemapLevels;
+    List<Tilemap> tilemapLevels;
 
     [SerializeField] List<GameplayTile> _tiles;
     public List<GameplayTile> tiles => _tiles;
@@ -48,48 +52,61 @@ public class TileGroup : MonoBehaviour
     [SerializeField] List<TileGroup> connectedTileGroups; 
     protected List<GameplayTile> neighborTiles;
 
-    static Color[] rainbow = new Color[]{Color.white, Color.red, Color.orange, Color.yellow, Color.green, Color.blue, Color.purple, Color.black};
+    protected static Color[] rainbow = new Color[]{
+                Color.white, Color.red, Color.orange, Color.yellow, Color.green, Color.blue, Color.purple, Color.black, Color.brown, 
+                Color.gray1, Color.gray2, Color.gray3, Color.gray4, Color.gray5, Color.gray6, Color.gray7, Color.gray8, Color.gray9};
 
     void OnDrawGizmosSelected()
     {
         Color prevColor = Gizmos.color;
+
+        //Draw pivot line
         Gizmos.color = Color.darkBlue;
         Gizmos.DrawRay(pivot + Vector3.down, Vector3.up * 5f);
-
-        if (_poses != null)
-        {   
-            
-            for (int i = 0; i < _poses.Length; i++)
-            {
-                Gizmos.color = rainbow[i];
-                Pose pose = _poses[i];
-                Vector3 p = pose.position;
-                Quaternion r = pose.rotation;
-
-                Vector3 pAboutPivot = pivot + r * (p - pivot);
-                Gizmos.DrawRay(pAboutPivot, r * Vector3.right);
-                Gizmos.DrawSphere(pAboutPivot, 0.1f);
-
-                if (_tiles != null)
-                {
-                    foreach (GameplayTile tile in _tiles)
-                    {
-                        if (tile != null)
-                        {
-                            Gizmos.DrawWireCube(tile.CalculatePosition(pAboutPivot, r), Vector3.one);
-                        } else
-                        {
-                            Debug.LogWarning(this + " DrawWireCube: tile not initialized");
-                        }
-                    }
-                } else
-                {
-                    Debug.LogWarning("Initialize " + this + " to show pose positions");
-                }
-            }
-        }
+        GizmosDrawPoses();
 
         Gizmos.color = prevColor;  
+    }
+
+    protected virtual void GizmosDrawPoses()
+    {
+        //Draw poses
+        if (_poses != null)
+        {   
+            Gizmos.color = rainbow[0];
+            GizmosDrawPose(_poses[0]);
+        }
+    }
+
+    /// <summary>
+    /// Draws wire cubes in position of tiles when in the given pose
+    /// </summary>
+    /// <param name="pose"></param>
+    protected void GizmosDrawPose(Pose pose)
+    {
+        Vector3 p = PositionOf(pose);
+        Quaternion r = RotationOf(pose);
+
+        Vector3 pAboutPivot = pivot + r * (p - pivot);
+        Gizmos.DrawRay(pAboutPivot, r * Vector3.right);
+        Gizmos.DrawSphere(pAboutPivot, 0.1f);
+
+        if (_tiles != null)
+        {
+            foreach (GameplayTile tile in _tiles)
+            {
+                if (tile != null)
+                {
+                    Gizmos.DrawWireCube(tile.CalculatePosition(pAboutPivot, r), Vector3.one);
+                } else
+                {
+                    Debug.LogWarning(this + " DrawWireCube: tile not initialized");
+                }
+            }
+        } else
+        {
+            Debug.LogWarning("Initialize " + this + " to show pose positions");
+        }
     }
 
     void Awake()
@@ -102,14 +119,19 @@ public class TileGroup : MonoBehaviour
                 Debug.LogError("Error: Grid not attached to TileGroup");
             }
         }
-
     }
 
+    /// <summary>
+    /// To be overwritten by a parent class; execute functions whenever level starts/restarts
+    /// </summary>
     public virtual void OnStart()
     {
         
     }
 
+    /// <summary>
+    /// * Sets first pose to transform position via OnValidate
+    /// </summary>
     void OnValidate()
     {
         if (transform.position != _initialPosition || transform.rotation != _initialRotation)
@@ -123,7 +145,13 @@ public class TileGroup : MonoBehaviour
         } else if (_poses[0].position != transform.position || _poses[0].rotation != transform.rotation)
         {
             Debug.LogWarning("TileGroup: Changed first pose to transform position");
-            _poses[0].SetPose(transform.position, transform.rotation);
+            if (poseIsLocal)
+            {
+                _poses[0].SetPose(Vector3.zero, Quaternion.identity);
+            } else
+            {
+                _poses[0].SetPose(transform.position, transform.rotation);
+            }
         }
     }
 
@@ -157,10 +185,10 @@ public class TileGroup : MonoBehaviour
         _initialPosition = transform.position;
         _initialRotation = transform.rotation;
         _tiles = new List<GameplayTile>();
-        tilemapLevels = grid.GetComponentsInChildren<Tilemap>(); 
+        tilemapLevels = ArrayManager.GetComponentsInDirectChildren<Tilemap>(grid.transform); 
         foreach (Tilemap tilemap in tilemapLevels)
         {
-            GameplayTile[] levelTiles = tilemap.GetComponentsInChildren<GameplayTile>();
+            List<GameplayTile> levelTiles = ArrayManager.GetComponentsInDirectChildren<GameplayTile>(tilemap.transform);
             //Debug.Log("Found tilemap: " + tilemap.name + " with " + levelTiles.Length + " tiles");
             foreach (GameplayTile tile in levelTiles)
             {

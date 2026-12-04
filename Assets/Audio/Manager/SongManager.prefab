@@ -71,7 +71,7 @@ MonoBehaviour:
   player1: {fileID: 8646600426938879317}
   player2: {fileID: 795214866526124082}
   beatDespawnWindow: 0.15
-  beatHitWindow: 0.15
+  beatHitWindow: 0.2
   beatPattern:
   - positionInBeats: 0
     isPlayer2: 0
@@ -204,6 +204,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 65725082169653318}
     m_Modifications:
     - target: {fileID: 3033682198188443408, guid: a66f04d635c834e079e74f04c96896bb, type: 3}
+      propertyPath: endPos.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 3033682198188443408, guid: a66f04d635c834e079e74f04c96896bb, type: 3}
       propertyPath: endPos.y
       value: -270
       objectReference: {fileID: 0}
@@ -288,6 +292,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 65725082169653318}
     m_Modifications:
+    - target: {fileID: 3033682198188443408, guid: a66f04d635c834e079e74f04c96896bb, type: 3}
+      propertyPath: endPos.x
+      value: -20
+      objectReference: {fileID: 0}
     - target: {fileID: 3033682198188443408, guid: a66f04d635c834e079e74f04c96896bb, type: 3}
       propertyPath: endPos.y
       value: -270
