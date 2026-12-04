@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -18,7 +17,7 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] Vector3 basePosition = Vector3Int.zero;
     [SerializeField] Vector3 baseOffset = new(0.5f, 0, 0.5f);
-    [SerializeReference] GameplayTile startingTile;
+    [SerializeField] GameplayTile startingTile;
     TileSurface currentSurface;
     [SerializeField] PlayerManager playerManager;
 
@@ -159,7 +158,7 @@ public class PlayerController : MonoBehaviour
             Debug.LogError($"Error in {(string)this}: playerAnimations is not assigned");
             isError = true;
         }
-        return isError;
+        return !isError;
     }
 
     void OnValidate()
