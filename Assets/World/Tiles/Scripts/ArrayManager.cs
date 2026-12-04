@@ -25,6 +25,26 @@ public class ArrayManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Returns only tiles that are a direct child of the parent transform. 
+    /// (As opposed to GetComponentsInChildren which searches recursively through children)
+    /// Allows nesting of TileGroups.
+    /// </summary>
+    /// <param name="parent"></param>
+    /// <returns></returns>
+    public static List<T> GetComponentsInDirectChildren<T>(Transform parent)
+    {
+        List<T> components = new List<T>();
+        foreach(Transform child in parent)
+        {
+            if (child.TryGetComponent<T>(out T component))
+            {  
+                components.Add(component);
+            }
+        }
+        return components;
+    }
+
+    /// <summary>
     /// Sets the neighbors of all adjacent matching ports.
     /// ?Check performance 
     /// </summary>
@@ -34,11 +54,17 @@ public class ArrayManager : MonoBehaviour
         Dictionary<Vector3Int, GameplayTile> neighborMap = new Dictionary<Vector3Int, GameplayTile>();
         foreach (GameplayTile tile in originTiles)
         {
-            originMap.Add(RoundAndWarn(tile.position), tile);
+            if (!originMap.TryAdd(RoundAndWarn(tile.position), tile))
+            {
+                Debug.Log($"Item with same pos already exists at {tile.position}, rounded {RoundAndWarn(tile.position)}", tile.gameObject);   
+            }
         }
         foreach (GameplayTile tile in neighborTiles)
         {
-            neighborMap.Add(RoundAndWarn(tile.position), tile);
+            if (!neighborMap.TryAdd(RoundAndWarn(tile.position), tile))
+            {
+                Debug.Log($"Item with same pos already exists at {tile.position}, rounded {RoundAndWarn(tile.position)}", tile.gameObject);   
+            }
         }
 
         UnlinkTiles(originTiles, neighborTiles);

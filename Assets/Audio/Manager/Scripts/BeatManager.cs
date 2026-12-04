@@ -1,5 +1,4 @@
 using System;
-using System.Reflection.Emit;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -24,7 +23,7 @@ public class BeatManager : MonoBehaviour
     [Tooltip("Positions of the spawned beats in terms of the beat in the song. Will loop at the end. Assumes beats are listed in chronological order.")]
     [SerializeField] BeatData[] beatPattern;
     [Tooltip("Length of the pattern in beats. If left unspecified, will assume the last beat is the length of the pattern")]
-    [SerializeField] float patternLengthBeats;
+    [SerializeField] public int patternLengthBeats;
     protected SongManager songManager;
     // Position of the next beat to spawn
     double nextBeat;

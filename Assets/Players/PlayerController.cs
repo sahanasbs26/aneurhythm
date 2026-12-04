@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] Vector3 basePosition = Vector3Int.zero;
     [SerializeField] Vector3 baseOffset = new(0.5f, 0, 0.5f);
-    [SerializeReference] GameplayTile startingTile;
+    [SerializeField] GameplayTile startingTile;
     TileSurface currentSurface;
     [SerializeField] PlayerManager playerManager;
 
@@ -123,7 +123,8 @@ public class PlayerController : MonoBehaviour
         {
             //Debug.Log($"Moving to array {gridPosition} world{WorldUtils.ArrayToWorldCoordinates(gridPosition)} with offset {currentSurface.mount.offset} and rotation {currentSurface.mount.rotation}");
             
-            moveDirectionRotation = Quaternion.Inverse(currentSurface.transform.rotation) * Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
+            moveDirectionRotation = Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
+            //moveDirectionRotation = Quaternion.Inverse(currentSurface.transform.rotation) * Quaternion.LookRotation(WorldUtils.ArrayToWorldCoordinates((Vector3)rawInput));
             playerAnimations.WalkForDuration(defaultMoveTime);
             MovePlayer(targetSurface); 
             currentSurface = targetSurface;
@@ -157,12 +158,12 @@ public class PlayerController : MonoBehaviour
             Debug.LogError($"Error in {(string)this}: playerAnimations is not assigned");
             isError = true;
         }
-        return isError;
+        return !isError;
     }
 
     void OnValidate()
     {
-        MoveToStartingSurface();
+        //MoveToStartingSurface();
     }
 
     void MoveToStartingSurface()

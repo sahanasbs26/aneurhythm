@@ -4,12 +4,12 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - endingobject
+  - WinTile
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
   - 

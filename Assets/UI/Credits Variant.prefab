@@ -35,7 +35,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 250}
+  m_SizeDelta: {x: 0, y: 275}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7791552365461219388
 CanvasRenderer:
@@ -69,7 +69,9 @@ MonoBehaviour:
 
     Bird''s Nest from Poly by Google on Poly Pizza
 
-    Basic Platformer Tile Pack by Loafbrr on itch.io '
+    Basic Platformer Tile Pack by Loafbrr on itch.io
+
+    "Backstreets" and "Fancy Footwork" by Dagored on freetouse.com '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d6d082106e91f47a8aa084101f8da426, type: 2}
   m_sharedMaterial: {fileID: -3395030884525622791, guid: d6d082106e91f47a8aa084101f8da426, type: 2}
