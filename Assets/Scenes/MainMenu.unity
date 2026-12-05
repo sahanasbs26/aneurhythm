@@ -2120,7 +2120,7 @@ PrefabInstance:
       objectReference: {fileID: 1895657670}
     - target: {fileID: 5650104507871382188, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
       propertyPath: m_text
-      value: "Low-Poly Animals & Nature by AcornBringer on itch.io\nBird's Nest from Poly by Google on Poly Pizza\nBasic Platformer Tile Pack by Loafbrr on itch.io\nBeat icon from Animated Pickups & Loot\u200B by Kibbitz\u200B on itch.io\n\"Backstreets\" and \"Fancy Footwork\" by Dagored on freetouse.com"
+      value: "Low-Poly Animals & Nature by AcornBringer on itch.io\nBird's Nest from Poly by Google on Poly Pizza\nBasic Platformer Tile Pack by Loafbrr on itch.io\nBeat icon from Animated Pickups & Loot\u200B by Kibbitz\u200B on itch.io\n\"Backstreets\" , \"Summer Splash\", and \"Fancy Footwork\" by Dagored on freetouse.com"
       objectReference: {fileID: 0}
     - target: {fileID: 5650104507871382188, guid: 76333d5891d2f4ad79dafb7888a496f0, type: 3}
       propertyPath: m_fontSize
