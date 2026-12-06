@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,8 +12,8 @@ public class BeatManager : MonoBehaviour
     [Header("UI Settings")]
     [Tooltip("The visual spacing between one beat as a fraction of the distance between its starting and ending points")]
     [SerializeField] public float beatSpacingFraction = 0.2f;
-    [SerializeField] protected Lane player1;
-    [SerializeField] protected Lane player2;
+    [SerializeField] protected Lane[] player1Lanes;
+    [SerializeField] protected Lane[] player2Lanes;
     protected Lane[] lanes;
 
     [Header("Beat Pattern Properties")]
@@ -58,7 +59,7 @@ public class BeatManager : MonoBehaviour
             return;
         }
         songManager = GetComponent<SongManager>();
-        lanes = new Lane[] {player1, player2};
+        lanes = player1Lanes.Concat(player2Lanes).ToArray();
         foreach (Lane lane in lanes) lane.beatSpacingFraction = beatSpacingFraction;
     }
 
@@ -85,8 +86,10 @@ public class BeatManager : MonoBehaviour
         //Spawn the next beat in the pattern if it should be close to the edge of the screen
         while (nextBeat - now <= lookahead)
         {
-            Lane player = beatPattern[patternIndex].isPlayer2 ? player2 : player1;
-            player.Enqueue(nextBeat);
+            Lane[] playerLanes = beatPattern[patternIndex].isPlayer2 ? player2Lanes : player1Lanes;
+            foreach(Lane lane in playerLanes) {
+                lane.Enqueue(nextBeat);
+            }
             if (++patternIndex == beatPattern.Length)
             {
                 patternLoop++;
@@ -159,7 +162,15 @@ public class BeatManager : MonoBehaviour
     /// <returns> Whether or not hit was successful </returns>
     public bool HitBeat(PlayerManager.PlayerID player, out float error)
     {
-        return HitBeat(player == PlayerManager.PlayerID.P1 ? player1 : player2, out error);
+        Lane[] playerLanes = player == PlayerManager.PlayerID.P1 ? player1Lanes : player2Lanes;
+        bool hasHit = false;
+        float hitError = 0;
+        foreach (Lane lane in playerLanes)
+        {
+            hasHit = HitBeat(lane, out hitError);
+        }
+        error = hitError;
+        return hasHit;
     }
 
     /// <summary>

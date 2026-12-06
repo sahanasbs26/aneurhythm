@@ -68,16 +68,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BeatManager
   beatSpacingFraction: 0.2
-  player1: {fileID: 8646600426938879317}
-  player2: {fileID: 795214866526124082}
+  player1Lanes:
+  - {fileID: 8646600426938879317}
+  player2Lanes:
+  - {fileID: 795214866526124082}
   beatDespawnWindow: 0.15
   beatHitWindow: 0.2
   beatPattern:
   - positionInBeats: 0
     isPlayer2: 0
+  - positionInBeats: 0
+    isPlayer2: 1
+  - positionInBeats: 1
+    isPlayer2: 0
   - positionInBeats: 1
     isPlayer2: 1
   - positionInBeats: 2
+    isPlayer2: 0
+  - positionInBeats: 2
+    isPlayer2: 1
+  - positionInBeats: 3
     isPlayer2: 0
   - positionInBeats: 3
     isPlayer2: 1

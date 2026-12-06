@@ -34,11 +34,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 939864590952949166, guid: a15cfe5d448234dcab74788cbdc17533, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 50
+      value: 75
       objectReference: {fileID: 0}
     - target: {fileID: 939864590952949166, guid: a15cfe5d448234dcab74788cbdc17533, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 50
+      value: 75
       objectReference: {fileID: 0}
     - target: {fileID: 939864590952949166, guid: a15cfe5d448234dcab74788cbdc17533, type: 3}
       propertyPath: m_LocalPosition.x
@@ -92,9 +92,21 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 4239501536986384549, guid: 6ad51c7705fc296466b927a5f13e94e5, type: 3}
+    - target: {fileID: 1515781273338265235, guid: a15cfe5d448234dcab74788cbdc17533, type: 3}
+      propertyPath: m_Color.b
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 1515781273338265235, guid: a15cfe5d448234dcab74788cbdc17533, type: 3}
+      propertyPath: m_Color.g
+      value: 0.8020214
+      objectReference: {fileID: 0}
+    - target: {fileID: 1515781273338265235, guid: a15cfe5d448234dcab74788cbdc17533, type: 3}
+      propertyPath: m_Color.r
+      value: 0.76855
+      objectReference: {fileID: 0}
     - target: {fileID: 1524660475103525032, guid: a15cfe5d448234dcab74788cbdc17533, type: 3}
       propertyPath: m_Name
-      value: Beat Variant
+      value: Player 1 Beat
       objectReference: {fileID: 0}
     - target: {fileID: 1832842443035105614, guid: a15cfe5d448234dcab74788cbdc17533, type: 3}
       propertyPath: hitAnimationClip

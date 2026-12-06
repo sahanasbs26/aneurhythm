@@ -23,6 +23,8 @@ public class CalibrationBeatManager : BeatManager
 
     [SerializeField] public static float audioDelay = 0;
 
+    public Lane lane => player1Lanes[0];
+
     float inputAudioDelay = 0;
 
     //How much to change the delay when pressing left or right in seconds
@@ -62,19 +64,19 @@ public class CalibrationBeatManager : BeatManager
     void SetBaselinePos()
     {
         Vector2 currentPos = centerIndicator.anchoredPosition;
-        double x = inputAudioDelay / songManager.timePerBeat * player1.GetRawSpacing();
+        double x = inputAudioDelay / songManager.timePerBeat * lane.GetRawSpacing();
         centerIndicator.anchoredPosition = new Vector2((float)x, currentPos.y);
         delayField.text = inputAudioDelay.ToString("F3");
     }
 
     public void OnHit(InputValue value)
     {
-        if(player1.IsEmpty()) return;
-        Debug.Log("Error (ms): " + NearestBeatError(player1) * 1000);
+        if(lane.IsEmpty()) return;
+        Debug.Log("Error (ms): " + NearestBeatError(lane) * 1000);
 
-        Beat calibrationBeat = Instantiate(indicatorBeatPrefab, player1.parent);
+        Beat calibrationBeat = Instantiate(indicatorBeatPrefab, lane.parent);
         calibrationBeat.rectTransform.anchoredPosition = 
-            player1.Nearest(songManager.beatInSong).rectTransform.anchoredPosition;
+            lane.Nearest(songManager.beatInSong).rectTransform.anchoredPosition;
         Destroy(calibrationBeat.gameObject, indicatorBeatLifetime);
     }
 
@@ -95,7 +97,7 @@ public class CalibrationBeatManager : BeatManager
     {
         hideBeat = !hideBeat;
         Debug.Log("hideBeat: " + hideBeat);
-        player1.SetBeatVisibility(!hideBeat);
+        lane.SetBeatVisibility(!hideBeat);
     }
 
     /// <summary>

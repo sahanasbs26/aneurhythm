@@ -2216,34 +2216,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CalibrationBeatManager
   beatSpacingFraction: 0.25
-  player1: {fileID: 3342403698137139299}
-  player2: {fileID: 5950755423691898116}
-  onBeat:
-    m_PersistentCalls:
-      m_Calls: []
+  player1Lanes:
+  - {fileID: 3342403698137139299}
+  player2Lanes: []
   beatDespawnWindow: 2
   beatHitWindow: 0.15
   beatPattern:
   - positionInBeats: 0
     isPlayer2: 0
   patternLengthBeats: 4
+  beatLookAhead: 1
+  onBeat:
+    m_PersistentCalls:
+      m_Calls: []
   delayField: {fileID: 4987569313649148083}
   centerIndicator: {fileID: 8852914668690739730}
   indicatorBeatLifetime: 1.5
   indicatorBeatPrefab: {fileID: 4473521667469235571, guid: cbc80071921044912b78df5ec7f4ebe7, type: 3}
   delayChangePerMovement: 0.001
   delayChangePerButton: 0.001
---- !u!114 &5950755423691898116 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 795214866526124082, guid: 6e1b34e22c9654e8b8ec32bf6b8612a8, type: 3}
-  m_PrefabInstance: {fileID: 6457175821437388086}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec4985a2586ef4828bd15998468dc679, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Lane
 --- !u!4 &6446339571394968944 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 65725082169653318, guid: 6e1b34e22c9654e8b8ec32bf6b8612a8, type: 3}
