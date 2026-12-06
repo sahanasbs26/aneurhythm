@@ -20,7 +20,7 @@ public class PlayerManager : MonoBehaviour
 
     public UnityEvent onWin;
     public UnityEvent onLose;
-    public UnityEvent onLoseLife;
+    public UnityEvent<PlayerID> onLoseLife;
 
     public enum PlayerID {P1, P2};
 
@@ -50,7 +50,7 @@ public class PlayerManager : MonoBehaviour
         {
             //Debug.Log($"{player.HumanName()} Misstep: {error*1000}ms");
             lives--;
-            onLoseLife.Invoke();
+            onLoseLife.Invoke(player);
             if (lives == 0)
             {
                 onLose.Invoke();

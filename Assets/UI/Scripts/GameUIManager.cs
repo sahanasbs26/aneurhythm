@@ -1,5 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 
 /// <summary>
@@ -144,5 +146,4 @@ public class GameUIManager : MonoBehaviour
         songManager.OnPause();
         inputManager.SwitchToUiControls();
     }
-
 }
