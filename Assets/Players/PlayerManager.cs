@@ -5,8 +5,8 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// Handles lose & win conditions, and delegates calls to players between the two PlayerControllerObjects.
 /// </summary>
-/// TODO: Add win state check, add fail state event
-/// TODO: Add pause/resume/restart/exit functionality as needed
+///// TODO: Add win state check, add fail state event
+///// TODO: Add pause/resume/restart/exit functionality as needed
 public class PlayerManager : MonoBehaviour
 {
     [SerializeField] BeatManager beatManager;
