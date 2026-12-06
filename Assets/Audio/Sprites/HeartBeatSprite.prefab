@@ -91,9 +91,9 @@ MonoBehaviour:
   heartImage: {fileID: 989102696598688125}
   heartPrefab: {fileID: 8573448107854055998}
   heartSprites:
-  - {fileID: 21300000, guid: aae12c4ba2c8b4e4088e52535f0427a6, type: 3}
-  - {fileID: 21300000, guid: 692d29bf738764f21b5fab854260d468, type: 3}
-  - {fileID: 21300000, guid: fc9867b947ed54fd5aeedef3454136b6, type: 3}
-  - {fileID: 21300000, guid: f6fa53196759c47d38a21d97ef5614a7, type: 3}
-  pulseScale: 1.1
-  pulseTime: 0.25
+  - {fileID: 21300000, guid: c0638ac610e5f41b1b95a45e0e5efe89, type: 3}
+  - {fileID: 21300000, guid: de297e7ffe38340ebb1d88e565041193, type: 3}
+  - {fileID: 21300000, guid: 2e907968f2eb5406794d433c60677f6e, type: 3}
+  - {fileID: 21300000, guid: 93b208e60feef4a398975c2ad72adc76, type: 3}
+  pulseScale: 1.2
+  pulseTime: 0.2
