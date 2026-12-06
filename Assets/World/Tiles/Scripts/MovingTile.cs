@@ -115,8 +115,7 @@ public class MovingTile : TileGroup
         if (lerpCoroutine != null)
         {
             StopCoroutine(lerpCoroutine);
-            transform.position = currentDestination;
-            transform.rotation = currentDestinationRotation;
+            SetVisualPosition();
         } 
         lerpCoroutine = StartCoroutine(LerpToPose(newIndex, duration));
     }
